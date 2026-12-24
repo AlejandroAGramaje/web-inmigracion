@@ -1,0 +1,204 @@
+.escenario {
+  position: relative;
+  min-height: 420px;
+}
+#globo,
+#globo svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#globo {
+  cursor: grab;
+  /* El dedo en vertical desplaza la página; en horizontal gira el globo */
+  touch-action: pan-y;
+  user-select: none;
+}
+/* Cada capa se pinta por su cuenta */
+#globo svg {
+  will-change: transform;
+}
+.capa-flechas {
+  pointer-events: none;
+}
+#globo:active {
+  cursor: grabbing;
+}
+
+.oceano {
+  fill: var(--globo-oceano);
+}
+.reticula {
+  fill: none;
+  stroke: var(--globo-reticula);
+  stroke-width: 0.6;
+  pointer-events: none;
+}
+.borde {
+  fill: none;
+  stroke: var(--globo-borde);
+  pointer-events: none;
+}
+.territorio {
+  fill: var(--globo-sin-datos);
+  stroke: var(--globo-tinta);
+  stroke-width: 0.5;
+}
+.territorio.con-datos {
+  cursor: pointer;
+}
+.territorio.con-datos:hover {
+  stroke: var(--globo-claro);
+}
+.territorio.espana {
+  fill: var(--globo-claro);
+}
+.territorio.elegido {
+  stroke: var(--globo-claro);
+  stroke-width: 1.5;
+}
+
+.arco {
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.arco .base {
+  stroke: var(--color-arco);
+}
+/* Resplandor y flujo son lo más caro de pintar: solo en las flechas destacadas,
+   y se ocultan mientras se gira */
+.arco:not(.destacado) :is(.brillo, .flujo),
+.girando :is(.brillo, .flujo) {
+  display: none;
+}
+/* Resplandor con un trazo ancho: un filtro por flecha sería demasiado lento */
+.arco .brillo {
+  stroke: var(--color-arco);
+  opacity: 0.16;
+}
+.arco .flujo {
+  stroke: var(--globo-claro);
+  stroke-dasharray: 1.5 9.5;
+  animation: flujo 1.6s linear infinite;
+}
+.arco .punta {
+  fill: var(--color-arco);
+}
+.origen {
+  fill: var(--globo-tinta);
+  stroke: var(--color-arco);
+  stroke-width: 1.2;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.arco.elegido,
+.origen.elegido {
+  --color-arco: var(--globo-claro);
+  opacity: 1;
+}
+.arco.atenuado,
+.origen.atenuado {
+  opacity: 0.18;
+}
+@keyframes flujo {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arco .flujo {
+    animation: none;
+  }
+}
+
+.marca-espana {
+  fill: var(--globo-claro);
+  stroke: var(--globo-claro);
+  pointer-events: none;
+}
+.marca-espana circle {
+  stroke: none;
+}
+.marca-espana .anillo {
+  fill: none;
+  stroke: var(--globo-claro);
+}
+.marca-espana text {
+  stroke: var(--globo-tinta);
+  stroke-width: 4;
+  paint-order: stroke;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.herramientas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e1);
+}
+.leyenda {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 110px;
+  color: var(--texto-suave);
+  font-size: 11px;
+  pointer-events: none;
+}
+.leyenda .rotulo {
+  margin-block: 6px 4px;
+}
+.rampa {
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--globo-relleno-0),
+    var(--globo-relleno-1),
+    var(--globo-relleno-2)
+  );
+}
+.escala {
+  display: flex;
+  justify-content: space-between;
+}
+.etiqueta {
+  position: absolute;
+  z-index: 1;
+  padding: 6px 10px;
+  border: 1px solid var(--divisor);
+  background: var(--fondo);
+  box-shadow: var(--sombra);
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.etiqueta b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .escenario {
+    min-height: 0;
+    height: 95vw;
+    max-height: 75vh;
+    margin-bottom: 100px;
+  }
+  /* Debajo del globo: en una pantalla estrecha lo taparía */
+  .leyenda {
+    top: 100%;
+    bottom: auto;
+    width: 100%;
+  }
+  .leyenda ul {
+    display: flex;
+    gap: 0 var(--e2);
+  }
+}

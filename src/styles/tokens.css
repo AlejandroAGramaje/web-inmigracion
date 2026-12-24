@@ -1,0 +1,50 @@
+/* Diseño "Aurora Final 3 · Continentes". Única fuente de colores y medidas. */
+:root {
+  --fondo: #f3f2f2;
+  --texto: #201e1d;
+  --texto-suave: #605d5d;
+  --divisor: color-mix(in srgb, var(--texto) 16%, transparent);
+  --acento: oklch(0.56 0.1 185);
+  --acento-fuerte: oklch(0.46 0.09 185);
+  --acento-medio: oklch(0.66 0.1 185);
+  --resalte: oklch(0.97 0.03 70);
+
+  --fuente: 'Source Serif 4 Variable', Georgia, serif;
+
+  --e1: 5px;
+  --e2: 10px;
+  --e3: 15px;
+  --e4: 20px;
+  --e6: 30px;
+  --e8: 40px;
+  --radio: 2px;
+  --sombra: 0 3px 10px color-mix(in srgb, var(--texto) 16%, transparent);
+
+  --globo-oceano: oklch(0.58 0.05 215);
+  --globo-reticula: oklch(0.66 0.045 215);
+  --globo-borde: oklch(0.5 0.03 205);
+  --globo-sin-datos: oklch(0.42 0.025 205);
+  --globo-relleno-0: oklch(0.48 0.02 205);
+  --globo-relleno-1: oklch(0.62 0.03 205);
+  --globo-relleno-2: oklch(0.86 0.03 205);
+  --globo-tinta: oklch(0.2 0.022 205);
+  --globo-claro: oklch(0.98 0.01 90);
+}
+
+/* Cada continente tiene un tono para el globo, oscuro, y otro para los paneles */
+[data-continente='europa'] {
+  --color-arco: oklch(0.86 0.12 172);
+  --color-panel: oklch(0.6 0.11 172);
+}
+[data-continente='america'] {
+  --color-arco: oklch(0.84 0.14 80);
+  --color-panel: oklch(0.68 0.14 70);
+}
+[data-continente='africa'] {
+  --color-arco: oklch(0.76 0.15 28);
+  --color-panel: oklch(0.6 0.16 28);
+}
+[data-continente='asia'] {
+  --color-arco: oklch(0.8 0.1 300);
+  --color-panel: oklch(0.58 0.12 300);
+}
