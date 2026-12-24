@@ -1,0 +1,16 @@
+import { defineConfig } from '@playwright/test'
+
+export default defineConfig({
+  testDir: 'tests/e2e',
+  use: {
+    baseURL: 'http://localhost:4173',
+    // En Windows usa el Edge ya instalado; en el CI, el Chromium de Playwright
+    channel: process.env.CI ? undefined : 'msedge',
+    viewport: { width: 1440, height: 900 },
+  },
+  webServer: {
+    command: 'npm run build && npm run preview -- --port 4173 --strictPort',
+    port: 4173,
+    reuseExistingServer: false,
+  },
+})

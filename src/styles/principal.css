@@ -1,0 +1,225 @@
+@import '@fontsource-variable/source-serif-4/wght.css';
+@import '@fontsource-variable/source-serif-4/wght-italic.css';
+@import './tokens.css';
+@import './globo.css';
+@import './paneles.css';
+
+/* :where no suma prioridad: cualquier clase de los otros archivos manda más */
+:where(*, *::before, *::after) {
+  box-sizing: border-box;
+  margin: 0;
+}
+[hidden] {
+  display: none !important;
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto minmax(480px, 1fr) auto;
+  min-height: max(100vh, 820px);
+  background: var(--fondo);
+  color: var(--texto);
+  font: 400 15px/1.55 var(--fuente);
+}
+a {
+  color: var(--acento-fuerte);
+  text-underline-offset: 3px;
+}
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e4) var(--e6);
+  padding: var(--e4) var(--e8);
+  border-bottom: 4px solid var(--texto);
+}
+.titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--e3);
+}
+h1 {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.titulo p {
+  color: var(--texto-suave);
+  font-style: italic;
+}
+
+.segmentos {
+  display: flex;
+  padding: 0;
+  border: 1px solid var(--divisor);
+  border-radius: var(--radio);
+}
+.segmentos label {
+  position: relative;
+  padding: 6px 12px;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.segmentos label + label {
+  border-left: 1px solid var(--divisor);
+}
+.segmentos input {
+  position: absolute;
+  opacity: 0;
+}
+.segmentos label:hover {
+  background: color-mix(in srgb, var(--texto) 7%, transparent);
+}
+.segmentos label:has(:checked) {
+  background: var(--acento-fuerte);
+  color: var(--fondo);
+}
+.segmentos label:has(:focus-visible) {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+.aviso {
+  padding: var(--e8);
+  text-align: center;
+}
+
+main {
+  display: grid;
+  grid-template:
+    'ranking globo resumen' auto
+    'ranking globo ficha' 1fr
+    / 280px minmax(0, 1fr) 280px;
+  gap: var(--e6) var(--e8);
+  padding: var(--e6) var(--e8) var(--e4);
+}
+.ranking {
+  grid-area: ranking;
+}
+.escenario {
+  grid-area: globo;
+}
+.resumen {
+  grid-area: resumen;
+}
+.ficha {
+  grid-area: ficha;
+}
+
+footer {
+  padding: 0 var(--e8) var(--e4);
+}
+
+.boton {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  background: transparent;
+  color: var(--texto);
+  cursor: pointer;
+}
+.boton:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--texto) 9%, transparent);
+}
+.boton:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.boton svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.boton.principal {
+  width: 44px;
+  height: 44px;
+  background: var(--acento-fuerte);
+  color: var(--fondo);
+}
+.boton.principal:hover {
+  background: var(--texto);
+}
+
+@media (max-width: 1200px) {
+  main {
+    grid-template-columns: 240px minmax(0, 1fr) 240px;
+    gap: var(--e6) var(--e4);
+  }
+}
+@media (max-width: 1040px) {
+  main {
+    grid-template:
+      'globo resumen' auto
+      'globo ranking' auto
+      'globo ficha' 1fr
+      / minmax(0, 1fr) 280px;
+  }
+}
+@media (max-width: 760px) {
+  body {
+    display: block;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+  }
+  /* La línea temporal queda siempre a mano, pegada abajo */
+  footer {
+    display: contents;
+  }
+  .tiempo {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    background: var(--fondo);
+  }
+  .fuente {
+    padding-bottom: var(--e4);
+  }
+  .cabecera,
+  main,
+  .tiempo,
+  .fuente {
+    padding-inline: var(--e4);
+  }
+  .escenario {
+    order: -1;
+  }
+  .resumen {
+    order: -2;
+  }
+  h1 {
+    font-size: 28px;
+  }
+  .segmentos label {
+    padding-inline: 9px;
+  }
+}

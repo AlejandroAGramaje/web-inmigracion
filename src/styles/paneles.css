@@ -1,0 +1,238 @@
+.antetitulo,
+.rotulo {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.antetitulo {
+  margin-bottom: var(--e2);
+  color: var(--acento-fuerte);
+}
+.rotulo,
+.ayuda,
+.fuente {
+  color: var(--texto-suave);
+}
+.ayuda {
+  font-size: 12px;
+}
+.fuente {
+  margin-top: var(--e3);
+  font-size: 12px;
+}
+
+/* Punto de color de cada continente */
+.leyenda li::before,
+.ranking .nombre::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--color-panel);
+}
+
+.ranking button {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 48px 52px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.ranking button:hover {
+  background: color-mix(in srgb, var(--acento) 10%, transparent);
+}
+.ranking button[aria-pressed='true'] {
+  background: var(--resalte);
+  font-weight: 600;
+}
+.ranking .puesto {
+  color: var(--texto-suave);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.ranking .barra {
+  height: 6px;
+  background: var(--color-panel);
+}
+.ranking .valor {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.anio {
+  font-size: 104px;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.resumen dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--e4);
+  margin-top: var(--e4);
+}
+.resumen dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.resumen dd {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+.resumen dt {
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+.elegir {
+  width: 100%;
+  margin-bottom: var(--e3);
+  padding: 6px 8px;
+  border: 1px solid var(--divisor);
+  border-radius: var(--radio);
+  background: var(--fondo);
+  color: var(--texto);
+  font: inherit;
+  font-size: 14px;
+}
+
+.ficha .vacia {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+.ficha .ficha-nombre {
+  font-size: 30px;
+  font-style: italic;
+  line-height: 1.1;
+}
+.ficha .puesto {
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+.ficha .cifra {
+  margin-top: var(--e2);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.ficha .variacion {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+.ficha svg {
+  display: block;
+  width: 100%;
+  margin-top: var(--e2);
+}
+.ficha .area {
+  fill: var(--color-panel);
+  opacity: 0.22;
+}
+.ficha .curva {
+  fill: none;
+  stroke: var(--color-panel);
+  stroke-width: 2;
+}
+.ficha .marca {
+  stroke: var(--texto);
+  stroke-dasharray: 2 2;
+}
+.ficha text {
+  fill: var(--texto-suave);
+  font-size: 11px;
+}
+
+.tiempo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--e6);
+  padding-top: var(--e4);
+  border-top: 1px solid var(--texto);
+}
+.controles {
+  display: flex;
+  align-items: center;
+  gap: var(--e2);
+}
+.controles .icono-play {
+  fill: currentColor;
+}
+.controles .icono-pausa,
+.controles [data-reproduciendo] .icono-play {
+  display: none;
+}
+.controles [data-reproduciendo] .icono-pausa {
+  display: inline;
+}
+.controles [data-reproduciendo] svg {
+  stroke-width: 3;
+}
+
+#linea {
+  display: block;
+  width: 100%;
+  height: 118px;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+}
+#linea rect {
+  fill: color-mix(in srgb, var(--texto) 20%, var(--fondo));
+}
+#linea rect.pasado {
+  fill: var(--acento-medio);
+}
+#linea rect.actual {
+  fill: var(--texto);
+}
+#linea text {
+  fill: var(--texto-suave);
+  font-size: 11px;
+}
+#linea text.actual {
+  fill: var(--texto);
+  font-weight: 700;
+}
+#linea .hito line {
+  stroke: var(--texto-suave);
+  stroke-dasharray: 1 3;
+}
+#linea .cursor {
+  fill: var(--texto);
+  stroke: var(--texto);
+  stroke-width: 1.5;
+}
+
+@media (max-width: 760px) {
+  .tiempo {
+    gap: var(--e2);
+    padding-block: var(--e1);
+  }
+  .anio {
+    font-size: 72px;
+  }
+  #linea {
+    height: 80px;
+  }
+  /* Con el dedo basta la propia línea: los botones le quitarían sitio */
+  #anterior,
+  #siguiente,
+  .controles > div {
+    display: none;
+  }
+}

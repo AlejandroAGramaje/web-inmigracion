@@ -4,10 +4,152 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Globo interactivo con la población extranjera residente en España por país de nacionalidad, de 2002 a 2026, con datos del INE."
+    />
     <title>Inmigración en España</title>
+    <link rel="stylesheet" href="/src/styles/principal.css" />
+    <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <header class="cabecera">
+      <div class="titulo">
+        <h1>Inmigración en España</h1>
+        <p>Población extranjera residente por país de nacionalidad</p>
+      </div>
+      <fieldset id="filtro" class="segmentos">
+        <legend class="solo-lector">Filtrar por continente</legend>
+      </fieldset>
+    </header>
+
+    <p id="aviso" class="aviso" role="status">Cargando datos…</p>
+
+    <main id="contenido" hidden>
+      <section class="panel ranking" aria-labelledby="titulo-ranking">
+        <h2 id="titulo-ranking" class="antetitulo">
+          Principales países de origen
+        </h2>
+        <ol id="ranking"></ol>
+      </section>
+
+      <section id="escenario" class="escenario" aria-label="Globo terráqueo">
+        <div id="globo" aria-hidden="true">
+          <svg class="capa-mapa">
+            <defs>
+              <radialGradient id="sombra-globo">
+                <stop offset="86%" stop-opacity="0.25" />
+                <stop offset="100%" stop-opacity="0" />
+              </radialGradient>
+            </defs></svg
+          ><svg class="capa-flechas"></svg>
+        </div>
+        <div class="herramientas">
+          <button id="acercar" class="boton" type="button" aria-label="Acercar">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+          <button id="alejar" class="boton" type="button" aria-label="Alejar">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14" />
+            </svg>
+          </button>
+          <button
+            id="centrar"
+            class="boton"
+            type="button"
+            aria-label="Centrar en España"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="7" />
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+              <circle cx="12" cy="12" r="1.5" />
+            </svg>
+          </button>
+        </div>
+        <div class="leyenda">
+          <p class="rotulo">Residentes (miles)</p>
+          <div class="rampa"></div>
+          <div id="escala" class="escala"></div>
+          <p class="rotulo">Origen</p>
+          <ul>
+            <li data-continente="europa">Europa</li>
+            <li data-continente="america">América</li>
+            <li data-continente="africa">África</li>
+            <li data-continente="asia">Asia</li>
+          </ul>
+        </div>
+        <div id="etiqueta" class="etiqueta" hidden></div>
+      </section>
+
+      <section class="panel resumen" aria-labelledby="titulo-resumen">
+        <h2 id="titulo-resumen" class="antetitulo">Año seleccionado</h2>
+        <p id="anio" class="anio"></p>
+        <dl>
+          <div>
+            <dt id="total-texto"></dt>
+            <dd id="total"></dd>
+          </div>
+          <div>
+            <dt>de la población total</dt>
+            <dd id="porcentaje"></dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="panel ficha" aria-labelledby="titulo-ficha">
+        <h2 id="titulo-ficha" class="antetitulo">Detalle del país</h2>
+        <select id="elegir" class="elegir" aria-label="Elegir un país"></select>
+        <div id="ficha"></div>
+      </section>
+    </main>
+
+    <footer id="pie" hidden>
+      <section class="tiempo" aria-label="Línea temporal">
+        <div class="controles">
+          <button
+            id="anterior"
+            class="boton"
+            type="button"
+            aria-label="Año anterior"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <button
+            id="reproducir"
+            class="boton principal"
+            type="button"
+            aria-label="Reproducir"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="icono-play" d="M8 5.5v13l10.5-6.5z" />
+              <path class="icono-pausa" d="M8.5 6v12M15.5 6v12" />
+            </svg>
+          </button>
+          <button
+            id="siguiente"
+            class="boton"
+            type="button"
+            aria-label="Año siguiente"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+          <div>
+            <p class="rotulo">Línea temporal</p>
+            <p class="ayuda">Arrastra o usa ← →</p>
+          </div>
+        </div>
+        <svg id="linea" tabindex="0" role="slider" aria-label="Año"></svg>
+      </section>
+      <p class="fuente">
+        Residentes a 1 de enero de cada año, no llegadas. Fuente:
+        <a id="fuente"></a>.
+      </p>
+    </footer>
   </body>
 </html>
